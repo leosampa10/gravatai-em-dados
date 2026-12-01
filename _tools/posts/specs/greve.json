@@ -1,0 +1,83 @@
+{
+ "slug": "20261201-greve",
+ "date": "01/12/2026",
+ "title": "Greve: dívida sobe, salário não",
+ "cap": {
+  "k": "Greve dos municipais · dia 1",
+  "t": "Greve começou.<br><span style=\"color:#D9895A\">Encargos: +88% real</span>",
+  "src": "Fonte: SICONFI/Tesouro Nacional, RREO. R$ de 2025, corrigidos pelo IPCA.",
+  "scene": {
+   "goto": "prefeitura:p-fin",
+   "title": "^Como cada área mudou",
+   "maxH": 580,
+   "css": "#tb-fun th:nth-child(n+3):nth-child(-n+6),#tb-fun td:nth-child(n+3):nth-child(-n+6){display:none!important}#tb-fun th::after{display:none!important}#c-como-cada-area-mudou .tbl{overflow:hidden!important}",
+   "anim": {
+    "type": "none"
+   },
+   "js": "document.querySelector('#tb-fun th:nth-child(8)').click()"
+  },
+  "capa": {
+   "t": "Greve começou.<br><i>E pros encargos, +88%?</i>",
+   "tag": "Encargos especiais: +88% real"
+  }
+ },
+ "slides": [
+  {
+   "k": "No site · Prefeitura › Finanças",
+   "t": "Role a tela: pagar dívida<br>subiu <span style=\"color:#D9895A\">22,3% acima da inflação</span>.<br>Investir caiu <span style=\"color:#4F86C6\">75,4%</span>.",
+   "src": "Fonte: SICONFI, RREO Anexo 1. 2020 a 2025, IPCA descontado.",
+   "scene": {
+    "goto": "prefeitura:p-fin",
+    "view": true,
+    "anchor": "#c-investimento-depende-de-emprestimo",
+    "off": 70,
+    "vh": 600,
+    "steps": [
+     {
+      "scrollBy": 430,
+      "frames": 30,
+      "hold": 50
+     }
+    ]
+   }
+  },
+  {
+   "k": "No site · Prefeitura › Finanças",
+   "t": "A folha levava <span style=\"color:#4F86C6\">70,6%</span><br>da receita em 1997.<br>Em 2025, <span style=\"color:#D9895A\">44,3%</span>.",
+   "src": "Fonte: SICONFI/Tesouro Nacional; receita corrente bruta.",
+   "scene": {
+    "goto": "prefeitura:p-fin",
+    "title": "^Quanto da receita vai para o pessoal",
+    "maxH": 640,
+    "anim": {
+     "type": "none"
+    },
+    "js": "document.querySelectorAll('body *').forEach(e=>{const ps=getComputedStyle(e).position;if(ps==='sticky'||ps==='fixed')e.style.setProperty('position','static','important')})"
+   }
+  },
+  {
+   "k": "No site · Prefeitura › Finanças",
+   "t": "De cada R$ 100,<br><span style=\"color:#D9895A\">R$ 44,61</span> vão pro pessoal.<br>Alerta da lei: <span style=\"color:#4F86C6\">48,6%</span>.",
+   "src": "Fonte: RGF Anexo 1, 3º quadr. 2025, SICONFI. Lei de Responsabilidade Fiscal.",
+   "scene": {
+    "goto": "prefeitura:p-fin",
+    "title": "^Gasto com pessoal em 2025",
+    "maxH": 640,
+    "anim": {
+     "type": "none"
+    },
+    "js": "document.querySelectorAll('body *').forEach(e=>{const ps=getComputedStyle(e).position;if(ps==='sticky'||ps==='fixed')e.style.setProperty('position','static','important')})"
+   }
+  }
+ ],
+ "cob": {
+  "title": "GREVE: O QUE COBRAR",
+  "qs": [
+   "Quanto vão custar os juros do empréstimo do 13º no Banrisul?",
+   "Por que não abrir a mesa de negociação que o sindicato diz pedir desde agosto?",
+   "Com a folha abaixo do alerta da lei, qual reposição cabe em 2027?"
+  ],
+  "who": "Reajuste e mesa de negociação: o prefeito Luiz Zaffalon. Reajuste vira lei votada na Câmara.",
+  "src": "Fontes: Giro de Gravataí (30/11), Blog do Chico Pereira (27/11), SICONFI."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "20261201-orcamento",
+ "date": "01/12/2026",
+ "title": "Orçamento 2027: quem mexe?",
+ "cap": {
+  "k": "Orçamento de 2027 · Fórum na Câmara",
+  "t": "Orçamento 2027.<br><span style=\"color:#D9895A\">E a habitação?</span>",
+  "src": "Fonte: SICONFI/Tesouro Nacional. Soma de 2021 a 2025, R$ de 2025 (IPCA).",
+  "scene": {
+   "goto": "prefeitura:p-fin",
+   "title": "^O mandato atual em detalhe",
+   "maxH": 580,
+   "anim": {
+    "type": "none"
+   }
+  },
+  "capa": {
+   "t": "Orçamento 2027 amanhã.<br><i>E a habitação?</i>",
+   "tag": "4 áreas somam menos de 0,5%"
+  }
+ },
+ "slides": [
+  {
+   "k": "No site · Prefeitura › Finanças",
+   "t": "Toque pra ordenar: habitação<br>e saneamento, <span style=\"color:#D9895A\">−100%</span>.<br>Em 2025: <span style=\"color:#4F86C6\">0,0 milhão</span>.",
+   "src": "Fonte: SICONFI/Tesouro Nacional, RREO. R$ milhões de 2025 (IPCA).",
+   "scene": {
+    "goto": "prefeitura:p-fin",
+    "title": "^Como cada área mudou",
+    "maxH": 640,
+    "css": "#tb-fun th:nth-child(n+2):nth-child(-n+6),#tb-fun td:nth-child(n+2):nth-child(-n+6){display:none!important}#tb-fun{width:100%!important}#c-como-cada-area-mudou .tbl{overflow:hidden!important}",
+    "anim": {
+     "type": "clicks",
+     "steps": [
+      {
+       "sel": "#tb-fun th:nth-child(8)",
+       "hold": 20
+      },
+      {
+       "sel": "#tb-fun th:nth-child(8)",
+       "hold": 60
+      }
+     ]
+    },
+    "js": "document.querySelectorAll('body *').forEach(e=>{const ps=getComputedStyle(e).position;if(ps==='sticky'||ps==='fixed')e.style.setProperty('position','static','important')})"
+   }
+  },
+  {
+   "k": "No site · Câmara › Fiscalização",
+   "t": "Role: as emendas à LDO 2024<br>foram rejeitadas por <span style=\"color:#D9895A\">13 × 7</span>.",
+   "src": "Fonte: Câmara de Gravataí, emendas ao PPA, à LDO e à LOA, 2021–2026.",
+   "scene": {
+    "goto": "camara:c-fis",
+    "view": true,
+    "anchor": "#c-quem-mexeu-no-orcamento",
+    "off": 70,
+    "vh": 600,
+    "steps": [
+     {
+      "scrollBy": 200,
+      "frames": 24,
+      "hold": 60
+     }
+    ],
+    "css": "#c-quem-mexeu-no-orcamento th:nth-child(3),#c-quem-mexeu-no-orcamento td:nth-child(3){display:none!important}#c-quem-mexeu-no-orcamento .tbl{overflow:hidden!important}#c-quem-mexeu-no-orcamento table{width:100%!important}"
+   }
+  },
+  {
+   "k": "No site · Prefeitura › Projeção 2027",
+   "t": "Pela conta do site,<br>a receita de 2027 fica em<br><span style=\"color:#D9895A\">R$ 1,61 bi</span>, <span style=\"color:#4F86C6\">+4,8%</span>.",
+   "src": "Projeção do painel (cenário base), não é o orçamento oficial. Base: SICONFI.",
+   "scene": {
+    "goto": "prefeitura:p-proj",
+    "title": "^Receita corrente: o que já entrou",
+    "maxH": 640,
+    "anim": {
+     "type": "none"
+    },
+    "js": "document.querySelectorAll('body *').forEach(e=>{const ps=getComputedStyle(e).position;if(ps==='sticky'||ps==='fixed')e.style.setProperty('position','static','important')})"
+   }
+  }
+ ],
+ "cob": {
+  "title": "ORÇAMENTO 2027: O QUE COBRAR",
+  "qs": [
+   "Quanto o projeto de 2027 reserva pra habitação e saneamento?",
+   "Tem dinheiro previsto pra reposição dos servidores?",
+   "Quais vereadores vão propor emendas até 7/12?"
+  ],
+  "who": "O prefeito Luiz Zaffalon envia o projeto (PL do Executivo 95/2026); a Câmara emenda e vota. Fórum: 2/12, 14h, plenário.",
+  "src": "Fontes: Câmara de Gravataí, via Jornal da Cidade (30/11); SICONFI."
+ }
+}
