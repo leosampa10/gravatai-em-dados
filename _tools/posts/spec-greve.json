@@ -1,0 +1,84 @@
+{
+ "slug": "20261202-greve-margem",
+ "date": "02/12/2026",
+ "title": "Greve, 2º dia: tem margem?",
+ "cap": {
+  "k": "Greve dos municipais",
+  "t": "Greve, 2º dia.<br><span style=\"color:#D9895A\">Tem margem?</span>",
+  "src": "Fonte: RGF Anexo 1 (3º quadrimestre de 2025), Siconfi/Tesouro.",
+  "scene": {
+   "goto": "prefeitura:p-fin",
+   "title": "^Gasto com pessoal em 2025",
+   "maxH": 520,
+   "anim": {
+    "type": "none"
+   }
+  },
+  "capa": {
+   "t": "Greve, 2º dia.<br><i>Tem margem pra negociar?</i>",
+   "tag": "R$ 44,61 de cada R$ 100 na folha",
+   "fs": 92
+  }
+ },
+ "slides": [
+  {
+   "k": "No site · Prefeitura › Projeção 2027",
+   "t": "Sem reajuste real, 2027 fica<br>perto de <span style=\"color:#4F86C6\">42,0%</span>. Com os 25,2%<br>pedidos, <span style=\"color:#D9895A\">52,2%</span>.",
+   "src": "Fonte: RGF/Siconfi; 2026–2027: projeção do painel. Impacto dos 25,2%: cálculo da Prefeitura (Seguinte).",
+   "scene": {
+    "goto": "prefeitura:p-proj",
+    "title": "% da RCL",
+    "maxH": 600,
+    "anim": {
+     "type": "none"
+    },
+    "css": "header.top{position:static!important}"
+   }
+  },
+  {
+   "k": "No site · Prefeitura › Indicadores",
+   "t": "Volte a régua: <span style=\"color:#D9895A\">+7,1</span> pontos<br>desde 2020, mas <span style=\"color:#4F86C6\">−7,1</span><br>desde 2015.",
+   "src": "Fonte: Tesouro/SICONFI, RGF 3º quadrimestre, 2015–2025.",
+   "scene": {
+    "goto": "prefeitura:p-ind",
+    "title": "^Despesa com pessoal",
+    "anim": {
+     "type": "slider",
+     "hold": 14
+    },
+    "css": "header.top{position:static!important}"
+   }
+  },
+  {
+   "k": "No site · Prefeitura › Finanças",
+   "t": "Toque na barra: Gravataí está<br>entre as <span style=\"color:#4F86C6\">48</span> cidades<br>abaixo do alerta.",
+   "src": "Fonte: RGF Anexo 1 (3º quadrimestre de 2025), Siconfi/Tesouro; 68 municípios gaúchos.",
+   "scene": {
+    "goto": "prefeitura:p-fin",
+    "title": "^Gasto com pessoal em 2025",
+    "maxH": 700,
+    "anim": {
+     "type": "clicks",
+     "steps": [
+      {
+       "sel": "button.hb[data-k=\"0\"]",
+       "hold": 50,
+       "top": false
+      }
+     ]
+    },
+    "css": "header.top{position:static!important}#cmp-pes .cmp-big,#cmp-pes .rule,#cmp-pes .rule-lg,#cmp-pes>h3:nth-of-type(1),#cmp-pes .rows{display:none!important}"
+   }
+  }
+ ],
+ "cob": {
+  "title": "NEM 25,2%, NEM ZERO: ABRE A MESA",
+  "qs": [
+   "Qual proposta de reposição a Prefeitura leva à mesa?",
+   "Quanto custam os juros do empréstimo do 13º no Banrisul?",
+   "O dinheiro a mais do novo IPTU entra na conta da reposição?"
+  ],
+  "who": "O prefeito Luiz Zaffalon propõe o reajuste; vira lei votada na Câmara. Os 25,2% pedidos levariam a folha a 52,2% da RCL no cenário base, acima do prudencial (51,3%).",
+  "src": "Fontes: painel (RGF/Siconfi; cálculo da Prefeitura via Seguinte); Giro de Gravataí (30/11) e Blog do Chico Pereira (1º/12/2026)."
+ }
+}

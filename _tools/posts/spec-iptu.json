@@ -1,0 +1,84 @@
+{
+ "slug": "20261202-iptu",
+ "date": "02/12/2026",
+ "title": "Novo IPTU aprovado: 11 a 7",
+ "cap": {
+  "k": "IPTU em Gravataí",
+  "t": "Passou, 11 a 7.<br><span style=\"color:#D9895A\">Quem paga a conta?</span>",
+  "src": "Fonte: painel, projeção 2027 (Siconfi/Tesouro); estimativa de +R$ 35 mi/ano da Prefeitura (Seguinte).",
+  "scene": {
+   "goto": "prefeitura:p-proj",
+   "title": "^Receita corrente",
+   "maxH": 700,
+   "anim": {
+    "type": "none"
+   },
+   "from": "#nx-proj"
+  },
+  "capa": {
+   "t": "IPTU passou, 11 a 7.<br><i>Quem paga a conta?</i>",
+   "tag": "Prefeitura estima + R$ 35 mi por ano",
+   "fs": 96
+  }
+ },
+ "slides": [
+  {
+   "k": "No site · Câmara › Panorama",
+   "t": "Desde 2021, <span style=\"color:#4F86C6\">527</span> votações de<br>projetos do prefeito.<br>Rejeitados: <span style=\"color:#D9895A\">0</span>.",
+   "src": "Fonte: Câmara de Gravataí (2021–2026), pelo painel. O IPTU (PLC 6/2026) passou em 1º/12 por 11 a 7 (Info do Vale).",
+   "scene": {
+    "goto": "camara:c-pan",
+    "title": "^Placar com o Executivo",
+    "anim": {
+     "type": "none"
+    },
+    "css": "header.top{position:static!important}"
+   }
+  },
+  {
+   "k": "No site · Prefeitura › Finanças",
+   "t": "Toque em Zaffalon 1º: impostos<br>da cidade subiram <span style=\"color:#D9895A\">33,4%</span><br>acima da inflação.",
+   "src": "Fonte: Tesouro Nacional/SICONFI, DCA, receitas 2020–2024; IPCA.",
+   "scene": {
+    "goto": "prefeitura:p-fin",
+    "title": "^Quanto da receita é arrecada",
+    "anim": {
+     "type": "clicks",
+     "steps": [
+      {
+       "sel": "button[data-im=\"2021\"]",
+       "hold": 50,
+       "top": false
+      }
+     ]
+    },
+    "css": "header.top{position:static!important}#fed-lead,#lg-origem,#ch-origem{display:none!important}",
+    "clipTo": ".infx"
+   }
+  },
+  {
+   "k": "No site · Câmara › Fiscalização",
+   "t": "E audiência pública?<br>O sistema da Câmara<br>não registra <span style=\"color:#D9895A\">nenhuma</span>.",
+   "src": "Fonte: sistema e notícias da Câmara de Gravataí, 2021–2026, pelo painel. A audiência sobre o IPTU foi rejeitada (Info do Vale, 1º/12).",
+   "scene": {
+    "goto": "camara:c-fis",
+    "title": "^Participação social",
+    "maxH": 600,
+    "anim": {
+     "type": "none"
+    },
+    "css": "header.top{position:static!important}"
+   }
+  }
+ ],
+ "cob": {
+  "title": "IPTU APROVADO. AGORA, A CONTA",
+  "qs": [
+   "Quanto vai pagar cada bairro? Cadê o simulador por endereço?",
+   "Por que a planta de valores pode mudar por decreto, sem voltar à Câmara?",
+   "Dos R$ 35 mi a mais por ano, quanto vai para servidores e serviços?"
+  ],
+  "who": "O prefeito Luiz Zaffalon sanciona e regulamenta. A Câmara aprovou o PLC 6/2026 por 11 a 7 em 1º/12 e rejeitou a emenda que exigia aprovação dela para mudar a planta por decreto.",
+  "src": "Fontes: Info do Vale e Jornal do Comércio (1º/12/2026); Seguinte (estimativa de R$ 35 mi)."
+ }
+}
