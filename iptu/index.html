@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador do novo IPTU · Gravataí em dados</title>
+<meta name="description" content="Busca a tua rua e vê o IPTU de hoje e de 2027 a 2030, com a planta nova, as alíquotas novas e a transição aprovadas pela Câmara de Gravataí.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gravataí em dados">
+<meta property="og:title" content="Quanto vai ficar o teu IPTU? · Gravataí em dados">
+<meta property="og:description" content="Simulador do novo IPTU de Gravataí: busca a tua rua e vê o imposto de hoje e de 2027 a 2030.">
+<meta property="og:url" content="https://gravataiemdados.com.br/iptu/">
+<meta property="og:image" content="https://gravataiemdados.com.br/iptu/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gravataiemdados.com.br/iptu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: neutro, de serviço, como o site Gravataí em dados
+   IDEA: o carnê do IPTU refeito na tua frente, hoje e de 2027 a 2030
+   PICTURE: o resultado grande ao lado dos campos, com barras ano a ano
+   COLOUR e TYPE: identidade do site (Poppins, #41443a, azul #2f78c4, alerta #b5562f)
+   LAYOUT: campos à esquerda, carnê à direita; empilha no celular */
+:root{color-scheme:light dark;--bg:light-dark(#f8f8f6,#1d1e1a);--s2:light-dark(#ebebe6,#2b2c27);--line:light-dark(#dcdcd5,#3a3b35);--ink:light-dark(#41443a,#ecebe4);--mut:light-dark(#77796f,#a3a49b);--blue:#2f78c4;--warn:#b5562f;--ok:#5f7a43;--neu:#a9aba2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase}.brand span{color:var(--blue);font-weight:600;letter-spacing:.1em;font-size:11px;margin-left:6px}
+.pill{font:600 11px Poppins;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:22px 0 6px}
+h1{font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.05em;font-size:clamp(30px,4.2vw,54px);margin:0 0 12px;text-wrap:balance}
+h1 i{text-transform:none;font-weight:700}
+.lead{max-width:62ch;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;margin-top:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:22px}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
+input,select{font:400 16px Poppins;width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px Poppins;padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sug{border:1px solid var(--line);border-radius:10px;margin-top:4px;background:var(--bg);max-height:260px;overflow:auto}
+.sug button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;color:var(--ink);font:400 15px Poppins;cursor:pointer;min-height:44px}
+.sug button:hover,.sug button:focus{background:var(--s2)}
+.sug small{color:var(--mut)}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.res .big{font-weight:800;font-size:clamp(40px,6vw,60px);letter-spacing:-.03em;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi b{display:block;font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}.kpi span{font-size:12px;color:var(--mut)}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:48px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--bg);border-radius:4px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.bar .t i.ref{background:var(--neu)}.bar b{text-align:right;white-space:nowrap;font-weight:600}
+.up{color:var(--warn)}.down{color:var(--ok)}
+.how{font-size:14px;margin:16px 0 0;padding:0;list-style:none}.how li{padding:8px 0;border-top:1px solid var(--line)}
+.empty{color:var(--mut);padding:30px 0}
+.src{font-size:12px;color:var(--mut);margin-top:22px;max-width:80ch}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:6px}.kpi span{text-align:right}}
+.big span{letter-spacing:0}
+.share{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.share .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 14px Poppins;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0 0;font-weight:400}.chk input{width:20px;min-height:20px;height:20px}
+.prev{margin-top:12px;display:grid;justify-items:center}.prev img{width:min(320px,100%);border-radius:12px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="band">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a class="brand" href="/" style="color:inherit;text-decoration:none">Gravataí<span>— em dados</span></a><a href="/" style="font:600 12px Poppins;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)">← Voltar ao site</a></div>
+  <p class="pill">— Novo IPTU · PLC 6/2026</p>
+  <h1>Quanto vai ser o teu <i>IPTU</i></h1>
+  <p class="lead">Busca a tua rua, informa o imóvel e vê o imposto de hoje e de 2027 a 2030, com a planta nova, as alíquotas novas e a transição aprovadas pela Câmara em 01/12/2026.</p>
+  <p class="hint" id="load">Carregando a planta de valores…</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off">
+      <label for="q">Rua</label>
+      <input id="q" placeholder="Ex.: Pereira Neto, Dorival Cândido…" aria-describedby="qh">
+      <div class="sug" id="sug" hidden></div>
+      <p class="hint" id="qh">Busca entre as cerca de 3 mil ruas da planta nova.</p>
+
+      <div id="trw" hidden>
+        <label for="tr">Trecho da rua</label>
+        <select id="tr"></select>
+        <p class="hint">O valor do m² pode mudar por trecho e por bairro. Escolhe o trecho mais perto do teu número.</p>
+      </div>
+
+      <label>Tipo de imóvel</label>
+      <div class="seg" id="tipo">
+        <button type="button" data-v="casa" class="on">Casa</button>
+        <button type="button" data-v="apto">Apartamento</button>
+        <button type="button" data-v="com">Comércio</button>
+        <button type="button" data-v="terreno">Terreno vazio</button>
+      </div>
+
+      <label>Como tu quer informar</label>
+      <div class="seg" id="modo">
+        <button type="button" data-v="carne" class="on">Tenho o carnê</button>
+        <button type="button" data-v="area">Pelas medidas</button>
+      </div>
+
+      <div id="m-carne">
+        <div class="row">
+          <div><label for="vt">Valor venal territorial (UFM)</label><input id="vt" inputmode="decimal" placeholder="Ex.: 919,56"></div>
+          <div class="cons"><label for="vc">Valor venal predial (UFM)</label><input id="vc" inputmode="decimal" placeholder="Ex.: 2.268,61"></div>
+        </div>
+        <p class="hint">Copia do carnê de 2026, do jeito que está (em UFM): “Valor venal territorial” e “Valor venal predial”. A Coleta não entra: é a taxa de lixo, que não muda com o projeto. Para escolher o trecho certo da rua, confere se o m² de 1997 que aparece no resultado bate com o “Valor do m² terreno” do carnê.</p>
+      </div>
+      <div id="m-area" hidden>
+        <div class="row">
+          <div><label for="at">Área do terreno (m²)</label><input id="at" inputmode="decimal" placeholder="Ex.: 300"></div>
+          <div class="cons"><label for="ac">Área construída (m²)</label><input id="ac" inputmode="decimal" placeholder="Ex.: 80"></div>
+        </div>
+        <div class="cons"><label for="pd">Padrão da construção</label>
+          <select id="pd"><option value="230">Simples</option><option value="320" selected>Médio</option><option value="440">Alto padrão</option></select></div>
+        <p class="hint">Num apartamento, usa a fração ideal do terreno, que está na matrícula ou no carnê.</p>
+      </div>
+
+      <label for="ufm">Valor da UFM em 2026 (R$)</label>
+      <input id="ufm" inputmode="decimal" value="6,23">
+      <p class="hint">R$ 6,23, calculado a partir de carnês de 2026 (imposto ÷ valor venal em UFM). Só muda a conversão para reais, não a variação percentual.</p>
+    </form>
+
+    <section class="card res" id="res" aria-live="polite">
+      <p class="empty">Escolhe a rua e preenche os valores para ver o resultado.</p>
+    </section>
+  </div>
+
+  <details>
+    <summary>Como a conta é feita</summary>
+    <ul class="how">
+      <li>IPTU = valor venal × alíquota, por faixas, como no Imposto de Renda: cada pedaço do valor paga a alíquota da sua faixa.</li>
+      <li>Muda só o valor do m² do terreno. O valor da construção continua o mesmo.</li>
+      <li>Com o carnê, o valor venal territorial de hoje (em UFM) é multiplicado pela variação do m² da tua rua entre a planta de 1997 e a nova. O predial não muda.</li>
+      <li>Transição: se o imposto novo for maior, paga-se o de hoje mais 25% da diferença em 2027, 50% em 2028, 75% em 2029 e tudo em 2030. Se for menor, a redução vale já em 2027.</li>
+      <li>Valores em reais de 2026, sem a correção anual da UFM e sem a taxa de lixo.</li>
+    </ul>
+  </details>
+  <p class="src">Estimativa, não substitui o lançamento oficial. Não considera isenções, correção de área por profundidade, imóveis com mais de uma construção nem a avaliação especial. Fonte: PLC 6/2026 e Anexos I e II (Câmara de Gravataí, 27/10/2026); Lei Complementar 9/2023, Código Tributário, Tabelas X, XII, XIV e XV. Gravataí em dados.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=v=>'R$ '+fmt(v,2);
+const num=s=>{s=(s||'').trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+// faixas: [limite superior em UFM, alíquota %]
+const F={
+ old:{res:[[4e3,.15],[8e3,.35],[16e3,.5],[32e3,.65],[1/0,.85]],com:[[4e3,.25],[8e3,.4],[16e3,.6],[32e3,.75],[1/0,.9]],
+      t1:[[8e3,3],[32e3,3.5],[1/0,3.75]],t2:[[8e3,1.25],[32e3,1.75],[1/0,2]],t3:[[8e3,.85],[32e3,1.25],[1/0,1.7]]},
+ nw:{res:[[4e3,.1],[8e3,.2],[16e3,.25],[32e3,.3],[1/0,.4]],com:[[4e3,.1],[8e3,.2],[16e3,.25],[32e3,.35],[1/0,.4]],
+      t1:[[8e3,1.2],[32e3,1.4],[1/0,1.5]],t2:[[8e3,.6],[32e3,.7],[1/0,.8]],t3:[[8e3,.4],[32e3,.5],[1/0,.7]]}};
+const tax=(vv,tb)=>{let t=0,lo=0;for(const [hi,a] of tb){if(vv>lo)t+=(Math.min(vv,hi)-lo)*a/100;lo=hi}return t};
+// Tabela XII: preço do m² de construção = pontos × valor do ponto (UFM), por zona fiscal
+const PT={1:[.2415,.5015,.8454],2:[.1976,.4062,.6807],3:[.1537,.3074,.5050]};
+const m2c=(pts,z)=>pts*PT[z][pts<=200?0:pts<=400?1:2];
+
+let D=null,st=null,tipo='casa',modo='carne',LAST=null,FMT='st';
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;$('load').hidden=true;D.s.forEach(s=>s.k=norm(s[0]))}).catch(()=>{$('load').textContent='Não consegui carregar a planta de valores.'});
+
+const sug=$('sug');
+$('q').addEventListener('input',()=>{
+  if(!D)return;const q=norm($('q').value.trim());if(q.length<3){sug.hidden=true;return}
+  const ws=q.split(/\s+/);const hit=D.s.filter(s=>ws.every(w=>s.k.includes(w))).slice(0,10);
+  sug.innerHTML=hit.length?hit.map(s=>{const bs=[...new Set(s[1].map(r=>D.b[r[1]][0]))];return `<button type="button" data-i="${D.s.indexOf(s)}">${esc(s[0])}<br><small>${esc(bs.slice(0,3).join(', '))}${bs.length>3?'…':''}</small></button>`}).join(''):'<p class="hint" style="padding:10px">Nenhuma rua encontrada.</p>';
+  sug.hidden=false;
+});
+sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st=D.s[+b.dataset.i];$('q').value=st[0];sug.hidden=true;fillTr();calc()});
+function fillTr(){
+  const g=new Map();for(const [sec,bi,v] of st[1]){const k=bi+'|'+v;if(!g.has(k))g.set(k,{bi,v,a:sec,b:sec});const o=g.get(k);o.a=Math.min(o.a,sec);o.b=Math.max(o.b,sec)}
+  const L=[...g.values()].sort((x,y)=>x.a-y.a);
+  $('tr').innerHTML=L.map((o,i)=>`<option value="${i}">${esc(D.b[o.bi][0])} · seção ${o.a}${o.b>o.a?'–'+o.b:''} · ${fmt(o.v,2)} UFM/m²</option>`).join('');
+  $('tr')._L=L;$('trw').hidden=L.length<2;
+}
+function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);calc()})}
+seg('tipo',v=>{tipo=v;document.querySelectorAll('.cons').forEach(x=>x.hidden=v==='terreno')});
+seg('modo',v=>{modo=v;$('m-carne').hidden=v!=='carne';$('m-area').hidden=v!=='area'});
+$('f').addEventListener('input',e=>{if(e.target.id!=='q')calc()});$('f').addEventListener('submit',e=>e.preventDefault());
+
+
+const MARK=[[48,100],[63.2,63.2],[100,48],[136.8,63.2],[152,100],[26,100],[35.9,63],[63,35.9],[100,26],[137,35.9],[164.1,63],[174,100],[4,100],[11.3,63.3],[32.1,32.1],[63.3,11.3],[100,4],[136.7,11.3],[167.9,32.1],[188.7,63.3],[196,100]];
+async function card(fmt,showRua){
+  const L=LAST,W=1080,H=fmt==='st'?1920:1350,dk=fmt==='st';
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  try{await document.fonts.load('800 80px Poppins');await document.fonts.load('italic 700 80px Poppins');await document.fonts.load('600 30px Poppins');await document.fonts.load('400 30px Poppins')}catch(e){}
+  const bg=dk?'#1d1e1a':'#f8f8f6',ink=dk?'#ecebe4':'#41443a',mu=dk?'#a3a49b':'#77796f',tr=dk?'#2b2c27':'#ebebe6',bl=dk?'#6fa8e6':'#2f78c4',neu='#a9aba2',up=dk?'#e0875f':'#b5562f',dn=dk?'#9dbd7c':'#5f7a43';
+  g.fillStyle=bg;g.fillRect(0,0,W,H);const X=80;
+  const fit=(t,w,z,mx)=>{g.font=`${w} ${z}px Poppins`;while(g.measureText(t).width>mx&&z>14){z-=2;g.font=`${w} ${z}px Poppins`}return z};
+  const top=dk?110:80;
+  g.save();g.translate(X,top-14);g.scale(.4,.4);g.fillStyle=ink;MARK.forEach(([x,y])=>{g.beginPath();g.arc(x,y,9.5,0,7);g.fill()});g.restore();
+  g.fillStyle=ink;g.font='800 34px Poppins';g.fillText('GRAVATAÍ',X+100,top+18);g.fillStyle=bl;g.font='600 20px Poppins';g.fillText('— EM DADOS',X+100,top+46);
+  let y=dk?360:250;
+  g.fillStyle=mu;g.font='600 24px Poppins';g.fillText('NOVO IPTU · SIMULAÇÃO',X,y);y+=dk?110:92;
+  g.fillStyle=ink;g.font=`800 ${dk?92:84}px Poppins`;g.fillText('MEU IPTU',X,y);y+=dk?96:88;
+  const place=showRua?L.rua:L.bairro;const z=fit(place,'italic 700',dk?78:70,W-2*X);g.fillText(place,X,y);
+  if(showRua){y+=48;g.fillStyle=mu;g.font='500 28px Poppins';g.fillText(L.bairro,X,y)}
+  y+=dk?150:110;
+  const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+  // hoje -> 2030
+  const col=(x,lab,val,c)=>{g.fillStyle=mu;g.font='500 28px Poppins';g.fillText(lab,x,y);g.fillStyle=c;g.font=`800 ${dk?84:72}px Poppins`;g.fillText(val,x,y+(dk?92:80))};
+  if(L.ref!=null){col(X,'Hoje',brl(L.ref),ink);g.fillStyle=mu;g.font='800 60px Poppins';g.fillText('→',W/2-34,y+(dk?84:72));}
+  col(L.ref!=null?W/2+30:X,'A partir de 2030',brl(L.full),ink);
+  y+=dk?250:200;
+  if(L.dif!=null){const t=(L.dif>0?'+':'')+Math.round(L.dif)+'%';g.fillStyle=L.dif>0?up:dn;g.font=`800 ${dk?120:96}px Poppins`;g.fillText(t,X,y);const w=g.measureText(t).width;g.fillStyle=mu;g.font='500 30px Poppins';g.fillText('de hoje para 2030',X+w+24,y-12);y+=dk?90:50}
+  // barras
+  const rows=(L.ref!=null?[['Hoje',L.ref,neu]]:[]).concat(L.ys.map(([yy,v])=>[String(yy),v,bl]));const mx=Math.max(...rows.map(r=>r[1]));
+  const rh=dk?92:60,bx=X+120,bw=W-2*X-120-200;
+  rows.forEach(([lab,v,c],i)=>{const yy=y+i*rh;g.fillStyle=mu;g.font='500 28px Poppins';g.fillText(lab,X,yy+30);g.fillStyle=tr;g.beginPath();g.roundRect(bx,yy+4,bw,34,6);g.fill();g.fillStyle=c;g.beginPath();g.roundRect(bx,yy+4,Math.max(8,bw*v/mx),34,6);g.fill();g.fillStyle=ink;g.font='700 28px Poppins';g.textAlign='right';g.fillText(brl(v),W-X,yy+32);g.textAlign='left'});
+  y+=rows.length*rh+(dk?60:30);
+  if(L.ratio){g.fillStyle=ink;g.font='500 30px Poppins';g.fillText(`O m² do terreno na minha rua subiu ${L.ratio.toLocaleString('pt-BR',{maximumFractionDigits:1})} vezes na planta nova.`.slice(0,70),X,y)}
+  // rodapé
+  const fy=H-(dk?210:140);g.fillStyle=tr;g.fillRect(X,fy-50,W-2*X,2);
+  g.fillStyle=ink;g.font='700 34px Poppins';g.fillText('Simula o teu:',X,fy+6);g.fillStyle=bl;g.fillText('gravataiemdados.com.br',X+250,fy+6);
+  g.fillStyle=mu;g.font='400 22px Poppins';g.fillText('Estimativa, sem taxa de lixo, em valores de 2026.',X,fy+50);g.fillText('PLC 6/2026, aprovado pela Câmara em 01/12/2026.',X,fy+80);
+  return cv;
+}
+async function gen(btn){
+  if(!LAST)return;const t=btn.textContent;btn.textContent='Gerando…';
+  try{const cv=await card(FMT,$('showRua').checked);const url=cv.toDataURL('image/png');
+    $('prev').innerHTML=`<img alt="Card do IPTU para o Instagram" src="${url}"><p class="row2" style="margin-top:10px;justify-content:center"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" download="meu-iptu-gravatai.png" href="${url}">Baixar imagem</a></p><p class="hint">No celular, também abre o compartilhar, para mandar direto no Instagram ou no WhatsApp.</p>`;
+    const bl=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([bl],'meu-iptu-gravatai.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(max-width:759px)').matches){await navigator.share({files:[file],title:'Meu IPTU · Gravataí em dados'}).catch(()=>{})}
+  }catch(e){console.error(e)}btn.textContent=t}
+
+function calc(){
+  const R=$('res');if(!st){return}
+  const o=$('tr')._L[+$('tr').value||0];const b=D.b[o.bi];
+  const zone=st[4]||b[2]||3;
+  const oldM2=st[2][o.bi]||st[3]||b[1];const newM2=o.v;
+  const u=num($('ufm').value)||6.23;
+  const terr=tipo==='terreno';
+  let tOld,tNew,cons=0;
+  if(modo==='carne'){
+    const vt=num($('vt').value),vc=terr?0:num($('vc').value);
+    if(!(vt>0)||(!terr&&!(vc>=0))){R.innerHTML='<p class="empty">Preenche o valor venal territorial'+(terr?'':' e o predial')+', em UFM, como estão no carnê.</p>';return}
+    if(!oldM2){R.innerHTML='<p class="empty">Essa rua não tem valor na planta de 1997. Usa o modo “Pelas medidas”.</p>';return}
+    tOld=vt;tNew=tOld*newM2/oldM2;cons=(vc||0);
+  }else{
+    const at=num($('at').value),ac=terr?0:num($('ac').value);
+    if(!(at>0)||(!terr&&!(ac>0))){R.innerHTML='<p class="empty">Preenche a área do terreno'+(terr?'':' e a área construída')+'.</p>';return}
+    tOld=oldM2?at*oldM2:null;tNew=at*newM2;cons=terr?0:ac*m2c(+$('pd').value,zone);
+  }
+  const k=terr?'t'+zone:(tipo==='com'?'com':'res');
+  const vvO=tOld==null?null:tOld+cons,vvN=tNew+cons;
+  const ref=vvO==null?null:tax(vvO,F.old[k])*u,full=tax(vvN,F.nw[k])*u;
+  const ys=[2027,2028,2029,2030].map((y,i)=>[y,ref==null||full<=ref?full:ref+(full-ref)*(i+1)/4]);
+  const all=(ref!=null?[ref]:[]).concat(ys.map(y=>y[1]));const mx=Math.max(...all);
+  const dif=ref?(full/ref-1)*100:null;const cls=dif==null?'':dif>0?'up':'down';
+  R.innerHTML=`<p class="pill" style="margin-top:0">${esc(st[0])} · ${esc(b[0])} · zona fiscal ${zone}</p>
+   <div class="big">${brl(full)}<span style="font-size:15px;font-weight:500;color:var(--mut)"> por ano, a partir de 2030</span></div>
+   <div class="kpis">
+    <div class="kpi"><b>${ref==null?'—':brl(ref)}</b><span>imposto hoje, pela planta de 1997</span></div>
+    <div class="kpi"><b>${brl(ys[0][1])}</b><span>em 2027, com a transição</span></div>
+    <div class="kpi"><b class="${cls}">${dif==null?'—':(dif>0?'+':'')+fmt(dif,0)+'%'}</b><span>de hoje para 2030</span></div>
+   </div>
+   <div class="bars" role="img" aria-label="Imposto por ano">
+    ${ref==null?'':`<div class="bar"><span>Hoje</span><div class="t"><i class="ref" style="width:${ref/mx*100}%"></i></div><b>${brl(ref)}</b></div>`}
+    ${ys.map(([y,v])=>`<div class="bar"><span>${y}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><b>${brl(v)}</b></div>`).join('')}
+   </div>
+   <ul class="how">
+    <li>m² do terreno na tua rua: ${oldM2?fmt(oldM2,2)+' UFM na planta de 1997 → ':''}<b>${fmt(newM2,2)} UFM</b> na nova${oldM2?` (${fmt(newM2/oldM2,1)} vezes)`:''}.</li>
+    <li>Valor venal: ${vvO==null?'':brl(vvO*u)+' hoje → '}<b>${brl(vvN*u)}</b> na planta nova.</li>
+    <li>Alíquota efetiva: ${vvO==null?'':fmt(ref/(vvO*u)*100,2)+'% hoje → '}<b>${fmt(full/(vvN*u)*100,2)}%</b> na nova.</li>
+    ${ref==null?'<li>Essa rua não estava na planta de 1997: sem o valor antigo, não dá para calcular a transição.</li>':''}
+   </ul>
+   <div class="share">
+    <p class="pill" style="margin-top:0">Card para o Instagram</p>
+    <div class="seg" id="fmt"><button type="button" data-v="st" class="on">Stories</button><button type="button" data-v="fd">Feed</button></div>
+    <label class="chk"><input type="checkbox" id="showRua"> Mostrar o nome da rua (sem ele, aparece só o bairro)</label>
+    <div class="row2" style="margin-top:10px"><button type="button" class="btn" id="gen">Gerar card</button></div>
+    <div class="prev" id="prev"></div>
+   </div>`;
+  LAST={rua:st[0],bairro:b[0],ref,full,ys,ratio:oldM2?newM2/oldM2:null,dif};
+  $('fmt').onclick=e=>{const x=e.target.closest('button');if(!x)return;[...$('fmt').children].forEach(y=>y.classList.toggle('on',y===x));FMT=x.dataset.v};
+  [...$('fmt').children].forEach(y=>y.classList.toggle('on',y.dataset.v===FMT));
+  $('gen').onclick=()=>gen($('gen'));
+}
+}
+</script>
+</body>
+</html>
