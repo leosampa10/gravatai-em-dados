@@ -108,6 +108,8 @@ details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600}
           <div><label for="vt">Valor venal territorial (UFM)</label><input id="vt" inputmode="decimal" placeholder="Ex.: 919,56"></div>
           <div class="cons"><label for="vc">Valor venal predial (UFM)</label><input id="vc" inputmode="decimal" placeholder="Ex.: 2.268,61"></div>
         </div>
+        <div><label for="imp">Imposto que veio no carnê (R$) <span style="font-weight:400;opacity:.7">· opcional</span></label><input id="imp" inputmode="decimal" placeholder="Ex.: 29,70"></div>
+        <p class="hint">É a linha “Imposto” do carnê, não o “Total”. Com ela, o simulador acerta a UFM do teu carnê, de qualquer ano.</p>
         <p class="hint">Copia do carnê de 2026, do jeito que está (em UFM): “Valor venal territorial” e “Valor venal predial”. A Coleta não entra: é a taxa de lixo, que não muda com o projeto. Para escolher o trecho certo da rua, confere se o m² de 1997 que aparece no resultado bate com o “Valor do m² terreno” do carnê.</p>
       </div>
       <div id="m-area" hidden>
@@ -249,7 +251,11 @@ function calc(){
   }
   const k=terr?'t'+zone:(tipo==='com'?'com':'res');
   const vvO=tOld==null?null:tOld+cons,vvN=tNew+cons;
-  const ref=vvO==null?null:tax(vvO,F.old[k])*u,full=tax(vvN,F.nw[k])*u;
+  let uu=u,ufmLi='';
+  const imp=modo==='carne'?num($('imp').value):0;
+  if(imp>0&&vvO){const t0=tax(vvO,F.old[k]);if(t0>0){uu=imp/t0;
+    ufmLi=Math.abs(uu/6.23-1)>0.03?`<li><b>Pelo imposto informado, a UFM do teu carnê é ${brl(uu)}.</b> A de 2026 é cerca de R$ 6,23: o carnê parece ser de outro ano. Os valores em reais seguem o teu carnê; a variação percentual não muda.</li>`:`<li>UFM calculada pelo teu carnê: ${brl(uu)}.</li>`}}
+  const ref=vvO==null?null:tax(vvO,F.old[k])*uu,full=tax(vvN,F.nw[k])*uu;
   const ys=[2027,2028,2029,2030].map((y,i)=>[y,ref==null||full<=ref?full:ref+(full-ref)*(i+1)/4]);
   const all=(ref!=null?[ref]:[]).concat(ys.map(y=>y[1]));const mx=Math.max(...all);
   const dif=ref?(full/ref-1)*100:null;const cls=dif==null?'':dif>0?'up':'down';
@@ -266,9 +272,9 @@ function calc(){
    </div>
    <ul class="how">
     <li>m² do terreno na tua rua: ${oldM2?fmt(oldM2,2)+' UFM na planta de 1997 → ':''}<b>${fmt(newM2,2)} UFM</b> na nova${oldM2?` (${fmt(newM2/oldM2,1)} vezes)`:''}.</li>
-    <li>Valor venal: ${vvO==null?'':brl(vvO*u)+' hoje → '}<b>${brl(vvN*u)}</b> na planta nova.</li>
-    <li>Alíquota efetiva: ${vvO==null?'':fmt(ref/(vvO*u)*100,2)+'% hoje → '}<b>${fmt(full/(vvN*u)*100,2)}%</b> na nova.</li>
-    ${ref==null?'<li>Essa rua não estava na planta de 1997: sem o valor antigo, não dá para calcular a transição.</li>':''}
+    <li>Valor venal: ${vvO==null?'':brl(vvO*uu)+' hoje → '}<b>${brl(vvN*uu)}</b> na planta nova.</li>
+    <li>Alíquota efetiva: ${vvO==null?'':fmt(ref/(vvO*uu)*100,2)+'% hoje → '}<b>${fmt(full/(vvN*uu)*100,2)}%</b> na nova.</li>
+    ${ufmLi}${ref==null?'<li>Essa rua não estava na planta de 1997: sem o valor antigo, não dá para calcular a transição.</li>':''}
    </ul>
    <div class="share">
     <p class="pill" style="margin-top:0">Card para o Instagram</p>
