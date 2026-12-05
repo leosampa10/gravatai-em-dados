@@ -122,6 +122,10 @@ details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600}
         <p class="hint">Num apartamento, usa a fração ideal do terreno, que está na matrícula ou no carnê.</p>
       </div>
 
+      <label for="lixo">Taxa de lixo (linha “Coleta” do carnê, R$) <span style="font-weight:400;opacity:.7">· opcional</span></label>
+      <input id="lixo" inputmode="decimal" placeholder="Ex.: 117,95">
+      <p class="hint" id="lixo-h">Soma a taxa de lixo ao IPTU para ver o total do carnê. Ela não muda com o projeto: é cobrada pela área construída (cerca de R$ 4,80 por m² em 2026). No modo “Pelas medidas”, se tu deixar em branco, o simulador estima pela área construída.</p>
+
       <label for="ufm">Valor da UFM em 2026 (R$)</label>
       <input id="ufm" inputmode="decimal" value="6,23">
       <p class="hint">R$ 6,23, calculado a partir de carnês de 2026 (imposto ÷ valor venal em UFM). Só muda a conversão para reais, não a variação percentual.</p>
@@ -259,6 +263,15 @@ function calc(){
   const ys=[2027,2028,2029,2030].map((y,i)=>[y,ref==null||full<=ref?full:ref+(full-ref)*(i+1)/4]);
   const all=(ref!=null?[ref]:[]).concat(ys.map(y=>y[1]));const mx=Math.max(...all);
   const dif=ref?(full/ref-1)*100:null;const cls=dif==null?'':dif>0?'up':'down';
+  let lx=num($('lixo').value),lxEst=false;
+  if(!(lx>0)&&modo!=='carne'&&!terr){const ac=num($('ac').value);if(ac>0){lx=ac*0.77*uu;lxEst=true}}
+  const tot=lx>0?`<div class="tot"><p class="pill" style="margin:18px 0 6px">Total do carnê: IPTU + taxa de lixo${lxEst?' (estimada)':''}</p>
+   <div class="kpis" style="margin-top:6px">
+    <div class="kpi"><b>${ref==null?'—':brl(ref+lx)}</b><span>hoje</span></div>
+    <div class="kpi"><b>${brl(ys[0][1]+lx)}</b><span>em 2027</span></div>
+    <div class="kpi"><b>${brl(ys[3][1]+lx)}</b><span>em 2030</span></div>
+   </div>
+   <p class="hint" style="margin:0">Taxa de lixo: ${brl(lx)} por ano${lxEst?', estimada pela área construída (0,77 UFM por m²)':''}. Ela não muda com o projeto; em reais, só acompanha a correção anual da UFM. Valores de 2026, sem descontos.${ref?` Variação do total de hoje para 2030: <b>${((ys[3][1]+lx)/(ref+lx)-1)>0?'+':''}${fmt(((ys[3][1]+lx)/(ref+lx)-1)*100,0)}%</b>.`:''}</p></div>`:'';
   R.innerHTML=`<p class="pill" style="margin-top:0">${esc(st[0])} · ${esc(b[0])} · zona fiscal ${zone}</p>
    <div class="big">${brl(full)}<span style="font-size:15px;font-weight:500;color:var(--mut)"> por ano, a partir de 2030</span></div>
    <div class="kpis">
@@ -266,6 +279,7 @@ function calc(){
     <div class="kpi"><b>${brl(ys[0][1])}</b><span>em 2027, com a transição</span></div>
     <div class="kpi"><b class="${cls}">${dif==null?'—':(dif>0?'+':'')+fmt(dif,0)+'%'}</b><span>de hoje para 2030</span></div>
    </div>
+   ${tot}
    <div class="bars" role="img" aria-label="Imposto por ano">
     ${ref==null?'':`<div class="bar"><span>Hoje</span><div class="t"><i class="ref" style="width:${ref/mx*100}%"></i></div><b>${brl(ref)}</b></div>`}
     ${ys.map(([y,v])=>`<div class="bar"><span>${y}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><b>${brl(v)}</b></div>`).join('')}
