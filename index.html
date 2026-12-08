@@ -995,6 +995,32 @@ b.gr-b{font-weight:700;color:inherit}
 </head>
 <body>
 
+<style>
+.tk{position:relative;z-index:30;height:30px;overflow:hidden;background:color-mix(in srgb,var(--line) 45%,var(--bg));border-bottom:1px solid var(--line);font:400 12.5px/30px var(--f-body);color:var(--ink)}
+.tk-in{display:inline-flex;white-space:nowrap;padding-left:110px;animation:tkm var(--tkd,80s) linear infinite}
+.tk:hover .tk-in,.tk:focus-within .tk-in{animation-play-state:paused}
+.tk a{display:inline-flex;gap:6px;align-items:baseline;padding:0 18px;color:inherit;text-decoration:none;border-right:1px solid var(--line)}
+.tk a:hover{background:var(--bg)}
+.tk b{font-weight:800}.tk b.ok{color:var(--ok)}.tk b.opo{color:var(--opo)}.tk .m{color:var(--muted)}.tk .sep{color:var(--line)}
+.tk .r{font:600 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tk-l{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 12px;background:var(--ink);color:var(--bg);font:700 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk{overflow-x:auto}.tk-in{animation:none}}
+</style>
+<div class="tk" id="tk" aria-label="Indicadores de Gravataí comparados com o RS e o Brasil"><span class="tk-l" title="Verde: Gravataí melhor que o RS e o Brasil. Vermelho: pior que os dois.">Indicadores</span><div class="tk-in" id="tk-in"></div></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){try{
+const nf=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cl=(g,r,b,dir)=>{if(!dir)return '';const gt=(x,y)=>dir>0?x>y:x<y;return gt(g,r)&&gt(g,b)?'ok':gt(r,g)&&gt(b,g)?'opo':''};
+const S={ideb_ai:['Ideb anos iniciais','',1],ideb_af:['Ideb anos finais','',1],mort:['Mortalidade infantil',' por mil nascidos',1],ubs_pc:['Postos de saúde',' por 10 mil hab.',2],samu_pc:['SAMU',' ambulâncias por 100 mil hab.',2],leitos_pc:['Leitos SUS',' por mil hab.',2],hom:['Homicídios',' por 100 mil hab.',1]};
+const row=(href,nm,g,r,b,un,yrs,c)=>`<a href="${href}"><span>${nm}</span><b class="${c}">${g}</b><span class="m">Gravataí</span><span class="sep">·</span><span>${r}</span><span class="m">RS</span><span class="sep">·</span><span>${b}</span><span class="m">Brasil</span>${un?`<span class="m">${un}</span>`:''}<span class="r">${yrs}</span></a>`;
+const it=[row('#d/pib-d','PIB por habitante','R$ 58,6 mil','R$ 59,7 mil','R$ 53,9 mil','','2023',cl(58646,59736,53887,1))];
+(DATA.ind||[]).forEach(I=>{const s=S[I.k];if(!s)return;const L=a=>{for(let k=a.length-1;k>=0;k--)if(a[k]!=null)return [I.years[k],a[k]]};
+ const f=n=>I.s.find(x=>x[0]===n);const g=f('Gravataí'),r=f('RS'),b=f('Brasil');if(!g||!r||!b)return;
+ const [yg,vg]=L(g[1]),[yr,vr]=L(r[1]),[yb,vb]=L(b[1]);const yrs=yg===yr&&yr===yb?String(yg):`${yg}; RS e Brasil ${yr}`;
+ it.push(row('#d/ind-'+I.k.replace(/_/g,'-'),s[0],nf(vg,s[2]),nf(vr,s[2]),nf(vb,s[2]),s[1].trim(),yrs,cl(vg,vr,vb,I.dir||0)))});
+const el=document.getElementById('tk-in');el.innerHTML=it.join('')+it.join('');el.style.setProperty('--tkd',(it.length*8)+'s');}catch(e){const t=document.getElementById('tk');if(t)t.hidden=true;}});
+</script>
 <header class="top">
  <div class="wrap">
   <div class="bar1">
@@ -1033,7 +1059,7 @@ b.gr-b{font-weight:700;color:inherit}
 </header>
 <main class="wrap">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="98e39668-c97a-4bc5-97b5-14e83f55da8f" data-domains="gravataiemdados.com.br,www.gravataiemdados.com.br"></script>
-<p class="upd" id="upd">Versão 3.4 · Dados atualizados em 08/12/2026 às 09h20</p>
+<p class="upd" id="upd">Versão 3.5 · Dados atualizados em 08/12/2026 às 09h20</p>
 <script>
 /* acessos ao vivo (Umami, link público de leitura); só no domínio. Número grande só a partir de VMIN pessoas */
 (function(){if(!/(^|\.)gravataiemdados\.com\.br$/.test(location.hostname))return;const G='https://gateway-eu.umami.is/api',S='kaEYxIbIGGnMe9AO',T0=1795057200000,VMIN=1000;let H=null,W=null;const $i=id=>document.getElementById(id);const nf=n=>Number(n||0).toLocaleString('pt-BR');async function j(u){const r=await fetch(u,{headers:H});if(!r.ok)throw r.status;return r.json();}async function ini(){const s=await (await fetch(G+'/share/'+S)).json();H={'x-umami-share-token':s.token,'x-umami-share-context':'1'};W=G+'/websites/'+s.websiteId;}async function up(){const vc=$i('vc');if(!vc)return;try{if(!H)await ini();const now=Date.now(),d=new Date();d.setHours(0,0,0,0);const [a,t,o]=await Promise.all([j(W+'/stats?startAt='+T0+'&endAt='+now),j(W+'/stats?startAt='+d.getTime()+'&endAt='+now),j(W+'/active')]);const big=a.visitors>=VMIN;$i('vc-big').hidden=!big;if(big){$i('vc-n').textContent=nf(a.visitors);$i('vc-h').textContent=nf(t.visits)+(t.visits==1?' visita':' visitas')+' hoje';}$i('vc-on').textContent=nf(o.visitors)+' no site agora';vc.hidden=false;}catch(e){H=null;}}const go=()=>{up();setInterval(up,60000);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
@@ -1397,7 +1423,15 @@ b.gr-b{font-weight:700;color:inherit}
 </div>
 <p class="src">Prefeitos e vices: Wikipédia (biografias e eleições municipais de Gravataí), MDB-RS (2012), 2M Notícias (galeria de prefeitos e vices), Giro de Gravataí (2020), Jornal do Comércio (eleição suplementar de 2017). Fotos: TSE.</p>
 </div>
-  <div class="sub" id="p-ind" hidden><div class="grid3" id="indgrid"></div><p class="src">Faixas: Bordignon (1997–2004), Stasinski (2005–08), Rita Sanco/Acimar (2009–12), Marco Alba (2013–20), Zaffalon (2021–). Linhas pontilhadas: RS e Brasil.</p></div>
+  <div class="sub" id="p-ind" hidden><section class="pib-d" id="pib-d" aria-labelledby="pib-d-t" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px 34px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin:0 0 22px">
+ <div style="display:grid;gap:14px"><span style="font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">— Economia · PIB</span>
+ <h2 id="pib-d-t" style="font:800 clamp(28px,3.6vw,44px)/.95 var(--f-disp);text-transform:uppercase;letter-spacing:-.05em;margin:0;color:var(--ink)">O 4º maior PIB do <i style="text-transform:none;font-weight:700;color:var(--pb)">RS</i></h2>
+ <p style="margin:0;font:400 15.5px/1.5 var(--f-body);max-width:52ch">Em 2023, Gravataí produziu R$ 15,5 bilhões, 2,4% de tudo o que o Rio Grande do Sul produziu. A posição acompanha a fábrica da GM: caiu para 9º em 2021 e voltou ao 4º lugar em 2023.</p>
+ <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px" class="pib-k"><div><b style="display:block;font:800 clamp(20px,2vw,26px)/1 var(--f-disp);letter-spacing:-.03em;color:var(--ink);white-space:nowrap">R$ 15,5 bi</b><span style="font:400 12.5px/1.35 var(--f-body);color:var(--muted)">PIB em 2023</span></div><div><b style="display:block;font:800 clamp(20px,2vw,26px)/1 var(--f-disp);letter-spacing:-.03em;color:var(--ink);white-space:nowrap">R$ 58,6 mil</b><span style="font:400 12.5px/1.35 var(--f-body);color:var(--muted)">PIB por habitante (RS: R$ 59,7 mil; Brasil: R$ 53,9 mil)</span></div><div><b style="display:block;font:800 clamp(20px,2vw,26px)/1 var(--f-disp);letter-spacing:-.03em;color:var(--ink);white-space:nowrap">4º</b><span style="font:400 12.5px/1.35 var(--f-body);color:var(--muted)">entre os 497 municípios do RS</span></div><div><b style="display:block;font:800 clamp(20px,2vw,26px)/1 var(--f-disp);letter-spacing:-.03em;color:var(--ink);white-space:nowrap">−14%</b><span style="font:400 12.5px/1.35 var(--f-body);color:var(--muted)">PIB de 2023 × 2013, descontada a inflação (IPCA)</span></div></div></div>
+ <div style="display:grid;gap:14px;border-left:1px solid var(--line);padding-left:30px" class="pib-d-ex"><span style="font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Participação no PIB do RS (%)</span><svg viewBox="0 -14 300 138" style="width:100%;height:auto" role="img" aria-label="Participação de Gravataí no PIB do RS, 2002 a 2023"><polyline fill="none" stroke="var(--pb)" stroke-width="2.5" points="8.0,51.6 48.6,54.7 89.1,36.9 116.2,28.4 156.8,26.2 183.8,49.3 224.4,45.3 251.4,62.2 265.0,84.0 278.5,65.3 292.0,56.4"/><circle cx="8.0" cy="51.6" r="3" fill="var(--pb)"/><circle cx="48.6" cy="54.7" r="3" fill="var(--pb)"/><circle cx="89.1" cy="36.9" r="3" fill="var(--pb)"/><circle cx="116.2" cy="28.4" r="3" fill="var(--pb)"/><circle cx="156.8" cy="26.2" r="3" fill="var(--pb)"/><circle cx="183.8" cy="49.3" r="3" fill="var(--pb)"/><circle cx="224.4" cy="45.3" r="3" fill="var(--pb)"/><circle cx="251.4" cy="62.2" r="3" fill="var(--pb)"/><circle cx="265.0" cy="84.0" r="3" fill="var(--pb)"/><circle cx="278.5" cy="65.3" r="3" fill="var(--pb)"/><circle cx="292.0" cy="56.4" r="3" fill="var(--pb)"/><text x="265" y="100" text-anchor="middle" font-size="11" fill="var(--muted)" font-weight="700">2021: 9º</text><text x="284" y="41" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">2023: 4º</text><text x="8" y="123" font-size="10" fill="var(--muted)">2002</text><text x="292" y="123" text-anchor="end" font-size="10" fill="var(--muted)">2023</text></svg>
+ <span style="font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px">Por mês, em 2023</span><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline"><span style="font:600 13.5px var(--f-body)">PIB por habitante</span><b style="font:800 16px var(--f-body);color:var(--pb)">R$ 4.887</b><div style="grid-column:1/-1;height:10px;border-radius:4px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:100%;background:var(--pb);border-radius:4px"></i></div></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline"><span style="font:600 13.5px var(--f-body)">Salário médio de quem tem carteira</span><b style="font:800 16px var(--f-body);color:#a9aba2">R$ 3.432</b><div style="grid-column:1/-1;height:10px;border-radius:4px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:70%;background:#a9aba2;border-radius:4px"></i></div></div>
+ <span style="font:400 11.5px var(--f-body);color:var(--muted)">PIB é tudo o que se produz na cidade, inclusive o lucro das empresas; não é a renda das famílias. Fontes: IBGE, PIB dos Municípios 2023, Contas Regionais 2023 e Cadastro Central de Empresas 2023; DEE/RS.</span></div>
+</section><style>@media (max-width:760px){#pib-d{grid-template-columns:1fr!important;padding:22px 20px!important}#pib-d .pib-d-ex{border-left:0!important;padding-left:0!important;border-top:1px solid var(--line);padding-top:16px}#pib-d .pib-k{grid-template-columns:1fr 1fr!important}}</style><div class="grid3" id="indgrid"></div><p class="src">Faixas: Bordignon (1997–2004), Stasinski (2005–08), Rita Sanco/Acimar (2009–12), Marco Alba (2013–20), Zaffalon (2021–). Linhas pontilhadas: RS e Brasil.</p></div>
   <div class="sub" id="p-fin" hidden><section class="panel">
 <div class="sec-h"><span>1</span><div><h3>Quanto entra e de onde vem</h3><p>A arrecadação própria, o que vem do Estado e da União e quanto chega por morador.</p></div></div>
 <div class="kpis" id="fed-kpis"></div>
