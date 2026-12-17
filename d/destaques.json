@@ -870,6 +870,36 @@
 "big": "76"
 },
 {
+"id": "ind-apd-ai",
+"t": "dest",
+"feat": true,
+"title": "ALUNOS POR PROFESSOR · ANOS INICIAIS (REDE MUNICIPAL)",
+"crumb": "Prefeitura · Indicadores",
+"desc": "Alunos por professor · anos iniciais (rede municipal): 18,5 (Gravataí, 2025). São 18,5 alunos por professor em 2025, contra 14,3 na média das redes municipais do RS.",
+"date": null,
+"sg": null,
+"res": null,
+"S": null,
+"N": null,
+"tag": "Prefeitura · Indicadores",
+"big": "18,5"
+},
+{
+"id": "ind-apd-af",
+"t": "dest",
+"feat": true,
+"title": "ALUNOS POR PROFESSOR · ANOS FINAIS (REDE MUNICIPAL)",
+"crumb": "Prefeitura · Indicadores",
+"desc": "Alunos por professor · anos finais (rede municipal): 14,2 (Gravataí, 2025). São 14,2 alunos por professor em 2025, contra 12,1 na média das redes municipais do RS.",
+"date": null,
+"sg": null,
+"res": null,
+"S": null,
+"N": null,
+"tag": "Prefeitura · Indicadores",
+"big": "14,2"
+},
+{
 "id": "c-quanto-da-receita-e-arrecadacao-de",
 "t": "gen",
 "feat": false,
