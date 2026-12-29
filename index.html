@@ -1059,7 +1059,7 @@ const el=document.getElementById('tk-in');el.innerHTML=it.join('')+it.join('');e
 </header>
 <main class="wrap">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="98e39668-c97a-4bc5-97b5-14e83f55da8f" data-domains="gravataiemdados.com.br,www.gravataiemdados.com.br"></script>
-<p class="upd" id="upd">Versão 5.4 · Dados atualizados em 29/12/2026 às 03h25</p>
+<p class="upd" id="upd">Versão 5.5 · Dados atualizados em 29/12/2026 às 17h35</p>
 <script>
 /* acessos ao vivo (Umami, link público de leitura); só no domínio. Número grande só a partir de VMIN pessoas */
 (function(){if(!/(^|\.)gravataiemdados\.com\.br$/.test(location.hostname))return;const G='https://gateway-eu.umami.is/api',S='kaEYxIbIGGnMe9AO',T0=1795057200000,VMIN=1000;let H=null,W=null;const $i=id=>document.getElementById(id);const nf=n=>Number(n||0).toLocaleString('pt-BR');async function j(u){const r=await fetch(u,{headers:H});if(!r.ok)throw r.status;return r.json();}async function ini(){const s=await (await fetch(G+'/share/'+S)).json();H={'x-umami-share-token':s.token,'x-umami-share-context':'1'};W=G+'/websites/'+s.websiteId;}async function up(){const vc=$i('vc');if(!vc)return;try{if(!H)await ini();const now=Date.now(),d=new Date();d.setHours(0,0,0,0);const [a,t,o]=await Promise.all([j(W+'/stats?startAt='+T0+'&endAt='+now),j(W+'/stats?startAt='+d.getTime()+'&endAt='+now),j(W+'/active')]);const big=a.visitors>=VMIN;$i('vc-big').hidden=!big;if(big){$i('vc-n').textContent=nf(a.visitors);$i('vc-h').textContent=nf(t.visits)+(t.visits==1?' visita':' visitas')+' hoje';}$i('vc-on').textContent=nf(o.visitors)+' no site agora';vc.hidden=false;}catch(e){H=null;}}const go=()=>{up();setInterval(up,60000);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
@@ -1593,7 +1593,7 @@ const el=document.getElementById('tk-in');el.innerHTML=it.join('')+it.join('');e
 <tr><td>Nov/2022</td><td>13.115 médicos em atuação</td></tr>
 <tr><td>Nov/2026</td><td>26.533 médicos em atuação, em 4.537 municípios</td></tr>
 </tbody></table></div>
-<p class="note">Linha do tempo: 2013, programa criado (Lei 12.871). 14/11/2018, Cuba encerra a cooperação após o presidente eleito condicionar a permanência dos médicos a Revalida, contratação individual e salário integral. Dez/2019, a Lei 13.958 cria o Médicos pelo Brasil e permite reincorporar por dois anos os cubanos que ficaram no país (Edital SAPS/MS 9/2020). Nov/2022, fim do prazo. 2023, programa retomado.</p>
+<p class="note">Linha do tempo: 2013, programa criado (Lei 12.871). 14/11/2018, Cuba encerra a cooperação após o presidente eleito condicionar a permanência dos médicos a teste de capacidade, salário integral e liberdade para trazer a família. Dez/2019, a Lei 13.958 cria o Médicos pelo Brasil e permite reincorporar por dois anos os cubanos que ficaram no país (Edital SAPS/MS 9/2020). Nov/2022, fim do prazo. 2023, programa retomado.</p>
 <div class="src">Fonte: Giro de Gravataí (20/11/2018 e 23/11/2020); Terra/Estadão (22/11/2018); Lei 13.958/2019; Edital SAPS/MS 9/2020; Conasems via Agência Brasil (2018); Ministério da Saúde (2022 e 2026). Número atual de médicos do programa em Gravataí: aguardando resposta da Prefeitura.</div>
 </div>
 <div class="card" id="c-piso"><span class="pill">Pisos da Constituição</span><h2>A Prefeitura cumpre o mínimo em educação e saúde?</h2>
