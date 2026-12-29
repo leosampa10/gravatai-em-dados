@@ -1059,7 +1059,7 @@ const el=document.getElementById('tk-in');el.innerHTML=it.join('')+it.join('');e
 </header>
 <main class="wrap">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="98e39668-c97a-4bc5-97b5-14e83f55da8f" data-domains="gravataiemdados.com.br,www.gravataiemdados.com.br"></script>
-<p class="upd" id="upd">Versão 5.3 · Dados atualizados em 28/12/2026 às 17h25</p>
+<p class="upd" id="upd">Versão 5.4 · Dados atualizados em 29/12/2026 às 03h25</p>
 <script>
 /* acessos ao vivo (Umami, link público de leitura); só no domínio. Número grande só a partir de VMIN pessoas */
 (function(){if(!/(^|\.)gravataiemdados\.com\.br$/.test(location.hostname))return;const G='https://gateway-eu.umami.is/api',S='kaEYxIbIGGnMe9AO',T0=1795057200000,VMIN=1000;let H=null,W=null;const $i=id=>document.getElementById(id);const nf=n=>Number(n||0).toLocaleString('pt-BR');async function j(u){const r=await fetch(u,{headers:H});if(!r.ok)throw r.status;return r.json();}async function ini(){const s=await (await fetch(G+'/share/'+S)).json();H={'x-umami-share-token':s.token,'x-umami-share-context':'1'};W=G+'/websites/'+s.websiteId;}async function up(){const vc=$i('vc');if(!vc)return;try{if(!H)await ini();const now=Date.now(),d=new Date();d.setHours(0,0,0,0);const [a,t,o]=await Promise.all([j(W+'/stats?startAt='+T0+'&endAt='+now),j(W+'/stats?startAt='+d.getTime()+'&endAt='+now),j(W+'/active')]);const big=a.visitors>=VMIN;$i('vc-big').hidden=!big;if(big){$i('vc-n').textContent=nf(a.visitors);$i('vc-h').textContent=nf(t.visits)+(t.visits==1?' visita':' visitas')+' hoje';}$i('vc-on').textContent=nf(o.visitors)+' no site agora';vc.hidden=false;}catch(e){H=null;}}const go=()=>{up();setInterval(up,60000);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
@@ -1559,6 +1559,43 @@ const el=document.getElementById('tk-in');el.innerHTML=it.join('')+it.join('');e
      <div class="lg" id="lg-se"></div>
      <p class="note">Aproximação: despesa liquidada na função menos o que entrou no ano carimbado para ela (SUS da União e do Estado na saúde; ganho do FUNDEB e FNDE na educação). Na educação, a parte "própria" inclui os 20% de impostos que o município deposita no FUNDEB e recebe de volta.</p>
      <div class="src">SICONFI: RREO Anexo 2 (despesa por função) e DCA Anexo I-C (receitas).</div></div>
+<div class="card" id="c-mais-medicos"><span class="pill">Mais Médicos</span><h2>Os médicos do <i>Mais Médicos</i> nos postos de Gravataí</h2>
+<p class="lead">Em 20/11/2018, os 17 médicos cubanos do programa deixaram as Unidades de Saúde da Família (USFs) de Gravataí, depois que Cuba encerrou a cooperação com o Brasil. As USFs perderam 40% dos médicos. Em 23/11/2020, durante a pandemia, 17 médicos cubanos voltaram pela reincorporação prevista na Lei 13.958/2019, com prazo de dois anos.</p>
+<div class="kpis">
+ <div class="kpi"><b>17</b><span>médicos cubanos saíram em novembro de 2018</span></div>
+ <div class="kpi"><b>40%</b><span>dos médicos das USFs (ficaram 26)</span></div>
+ <div class="kpi"><b>2</b><span>USFs sem nenhum médico: Érico Veríssimo e Morada do Vale II</span></div>
+ <div class="kpi"><b>17</b><span>médicos cubanos voltaram em novembro de 2020</span></div>
+</div>
+<h3 class="h4">Por unidade</h3>
+<div class="tbl"><table class="nosort"><thead><tr><th>USF</th><th class="num">Saíram (2018)</th><th class="num">Ficaram (2018)</th><th class="num">Chegaram (2020)</th></tr></thead><tbody>
+<tr><td>Águas Claras</td><td class="num">3</td><td class="num">1</td><td class="num">3</td></tr>
+<tr><td>Aristides D'Ávila</td><td class="num">1</td><td class="num">1</td><td class="num">–</td></tr>
+<tr><td>Barro Vermelho</td><td class="num">1</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>Breno Garcia</td><td class="num">–</td><td class="num">–</td><td class="num">2</td></tr>
+<tr><td>Cohab C</td><td class="num">–</td><td class="num">–</td><td class="num">1</td></tr>
+<tr><td>Érico Veríssimo</td><td class="num">3</td><td class="num">0</td><td class="num">1</td></tr>
+<tr><td>Granville</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+<tr><td>Itacolomi</td><td class="num">1</td><td class="num">1</td><td class="num">–</td></tr>
+<tr><td>Morada do Vale II</td><td class="num">2</td><td class="num">0</td><td class="num">1</td></tr>
+<tr><td>Neópolis</td><td class="num">1</td><td class="num">2</td><td class="num">2</td></tr>
+<tr><td>Nova Conquista</td><td class="num">1</td><td class="num">2</td><td class="num">–</td></tr>
+<tr><td>Parque dos Anjos</td><td class="num">1</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>Princesa Isabel</td><td class="num">2</td><td class="num">1</td><td class="num">–</td></tr>
+<tr><td>São Vicente</td><td class="num">–</td><td class="num">–</td><td class="num">4</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>17</b></td><td class="num"><b>13</b></td><td class="num"><b>17</b></td></tr>
+</tbody></table></div>
+<p class="note">"Ficaram" conta só as unidades que perderam médicos; nas demais USFs havia outros 13, somando os 26 informados pela Prefeitura. "–": unidade fora da lista daquele ano.</p>
+<h3 class="h4">No Brasil</h3>
+<div class="tbl"><table class="nosort"><thead><tr><th>Quando</th><th>Programa Mais Médicos</th></tr></thead><tbody>
+<tr><td>Até 2015</td><td>18 mil médicos incorporados ao SUS, 79% cubanos</td></tr>
+<tr><td>Nov/2018</td><td>8.332 cubanos em 18.240 vagas. Com a saída, 285 cidades ficaram sem médico nas equipes de Saúde da Família, 92 delas no RS</td></tr>
+<tr><td>Nov/2022</td><td>13.115 médicos em atuação</td></tr>
+<tr><td>Nov/2026</td><td>26.533 médicos em atuação, em 4.537 municípios</td></tr>
+</tbody></table></div>
+<p class="note">Linha do tempo: 2013, programa criado (Lei 12.871). 14/11/2018, Cuba encerra a cooperação após o presidente eleito condicionar a permanência dos médicos a Revalida, contratação individual e salário integral. Dez/2019, a Lei 13.958 cria o Médicos pelo Brasil e permite reincorporar por dois anos os cubanos que ficaram no país (Edital SAPS/MS 9/2020). Nov/2022, fim do prazo. 2023, programa retomado.</p>
+<div class="src">Fonte: Giro de Gravataí (20/11/2018 e 23/11/2020); Terra/Estadão (22/11/2018); Lei 13.958/2019; Edital SAPS/MS 9/2020; Conasems via Agência Brasil (2018); Ministério da Saúde (2022 e 2026). Número atual de médicos do programa em Gravataí: aguardando resposta da Prefeitura.</div>
+</div>
 <div class="card" id="c-piso"><span class="pill">Pisos da Constituição</span><h2>A Prefeitura cumpre o mínimo em educação e saúde?</h2>
      <p class="lead" id="piso-lead"></p>
      <div class="grid2"><div><h3 class="h4">Educação (mínimo de 25%)</h3><div class="chart" id="ch-piso-mde"></div></div><div><h3 class="h4">Saúde (mínimo de 15%)</h3><div class="chart" id="ch-piso-asps"></div></div></div>
