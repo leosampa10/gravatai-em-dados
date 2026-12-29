@@ -1155,6 +1155,21 @@
 "big": null
 },
 {
+"id": "c-mais-medicos",
+"t": "kpi",
+"feat": false,
+"title": "OS MÉDICOS DO MAIS MÉDICOS NOS POSTOS DE GRAVATAÍ",
+"crumb": "Prefeitura · Finanças",
+"desc": "17 médicos cubanos saíram em novembro de 2018 · 40% dos médicos das USFs (ficaram 26) · 2 USFs sem nenhum médico: Érico Veríssimo e Morada do Vale II · 17 médicos cubanos voltaram em novembro de 2020",
+"date": null,
+"sg": null,
+"res": null,
+"S": null,
+"N": null,
+"tag": null,
+"big": null
+},
+{
 "id": "c-piso",
 "t": "dest",
 "feat": true,
